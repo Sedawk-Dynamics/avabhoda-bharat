@@ -7,7 +7,6 @@ import { TestimonialsSection } from '@/components/testimonials-section'
 import { CTASection } from '@/components/cta-section'
 import { Footer } from '@/components/footer'
 import { Toaster } from '@/components/ui/toaster'
-import { PromoPopup } from '@/components/promo-popup'
 
 export default function Page() {
   return (
@@ -21,7 +20,6 @@ export default function Page() {
       <CTASection />
       <Footer />
       <Toaster />
-      <PromoPopup />
     </main>
   )
 }

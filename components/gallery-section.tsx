@@ -7,9 +7,12 @@ import { Play, X } from 'lucide-react'
 
 const galleryVideos = [
   { src: '/training/training-video-1.mp4', label: 'Training Session', alt: 'Avabodha Bharat training session video' },
+  { src: '/gallery/workplace-culture-leadership.mp4', label: 'Associate Partner Feature', alt: 'Avabodha Bharat Legal Advisory & Training LLP honoured as Associate Partner — building workplace cultures on awareness, accountability and leadership' },
 ]
 
 const galleryImages = [
+  { src: '/gallery/trusted-partner-workplace-compliance-award.jpeg', label: 'Trusted Partner in Workplace Compliance Award', alt: 'Avabodha Bharat receiving the Trusted Partner in Workplace Compliance Award' },
+  { src: '/gallery/posh-trainer-of-the-year-award.jpeg', label: 'POSH Trainer of the Year Award', alt: 'Avabodha Bharat receiving the POSH Trainer of the Year Award' },
   { src: '/training/posh-conclave-2024-1.jpeg', label: 'POSH Conclave 2024', alt: 'POSH Conclave 2024 — Jaya Ankur Singhania, POSH Trainer awardee' },
   { src: '/training/posh-conclave-2024-2.jpeg', label: 'POSH Conclave 2024', alt: 'POSH Conclave 2024 — Jaya Ankur Singhania, POSH Trainer awardee' },
   { src: '/training/posh-conclave-2024-3.jpeg', label: 'POSH Conclave 2024', alt: 'POSH Conclave 2024 — Jaya Ankur Singhania, POSH Trainer awardee' },
@@ -24,6 +27,14 @@ const galleryImages = [
   { src: '/training/posh-awareness-3.jpeg', label: 'POSH Awareness Session', alt: 'Avabodha Bharat POSH awareness session' },
   { src: '/training/childrens-academy-1.jpeg', label: 'POSH Training — Childrens Academy', alt: 'Avabodha Bharat POSH training session for teachers at Childrens Academy' },
   { src: '/training/childrens-academy-2.jpeg', label: 'POSH Training — Childrens Academy', alt: 'Avabodha Bharat POSH training session for teachers at Childrens Academy' },
+  { src: '/gallery/event-01.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-02.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-03.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-04.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-05.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-06.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-07.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-08.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
 ]
 
 const containerVariants = {
