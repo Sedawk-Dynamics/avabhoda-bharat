@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { Play, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 
 const galleryVideos = [
-  { src: '/training/training-video-1.mp4', label: 'Training Session', alt: 'Avabodha Bharat training session video' },
   { src: '/gallery/workplace-culture-leadership.mp4', label: 'Associate Partner Feature', alt: 'Avabodha Bharat Legal Advisory & Training LLP honoured as Associate Partner — building workplace cultures on awareness, accountability and leadership' },
 ]
 
@@ -52,16 +51,40 @@ const itemVariants = {
 
 export function GallerySection() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null)
+  const [activeImage, setActiveImage] = useState<number | null>(null)
 
-  // Close lightbox on Escape
+  const isOpen = activeVideo !== null || activeImage !== null
+
+  const showPrev = () =>
+    setActiveImage((i) => (i === null ? i : (i - 1 + galleryImages.length) % galleryImages.length))
+  const showNext = () =>
+    setActiveImage((i) => (i === null ? i : (i + 1) % galleryImages.length))
+
+  // Close lightbox on Escape, step through images with arrow keys
   useEffect(() => {
-    if (!activeVideo) return
+    if (!isOpen) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveVideo(null)
+      if (e.key === 'Escape') {
+        setActiveVideo(null)
+        setActiveImage(null)
+      }
+      if (activeImage === null) return
+      if (e.key === 'ArrowLeft') showPrev()
+      if (e.key === 'ArrowRight') showNext()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [activeVideo])
+  }, [isOpen, activeImage])
+
+  // Lock background scroll while the lightbox is open
+  useEffect(() => {
+    if (!isOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [isOpen])
 
   return (
     <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-muted/30">
@@ -133,11 +156,14 @@ export function GallerySection() {
           ))}
 
           {galleryImages.map((image, index) => (
-            <motion.div
+            <motion.button
               key={index}
+              type="button"
               variants={itemVariants}
               whileHover={{ scale: 1.03 }}
-              className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
+              onClick={() => setActiveImage(index)}
+              aria-label={`View full image: ${image.label}`}
+              className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 text-left cursor-zoom-in"
             >
               <div className="relative w-full aspect-3/4 bg-muted">
                 <Image
@@ -153,10 +179,75 @@ export function GallerySection() {
               <span className="absolute top-4 left-4 px-3 py-1 bg-accent text-accent-foreground text-xs font-semibold rounded-full">
                 {image.label}
               </span>
-            </motion.div>
+            </motion.button>
           ))}
         </motion.div>
       </div>
+
+      {/* Image Lightbox — full uncropped photo */}
+      {activeImage !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={galleryImages[activeImage].label}
+          className="fixed inset-0 z-100 flex items-center justify-center bg-black/90 p-4 animate-in fade-in duration-300"
+          onClick={() => setActiveImage(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setActiveImage(null)}
+            aria-label="Close"
+            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-800 shadow-lg transition-transform hover:scale-110"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              showPrev()
+            }}
+            aria-label="Previous image"
+            className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-gray-800 shadow-lg transition-transform hover:scale-110 sm:left-4"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              showNext()
+            }}
+            aria-label="Next image"
+            className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-gray-800 shadow-lg transition-transform hover:scale-110 sm:right-4"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+
+          <figure
+            className="relative flex max-h-full max-w-5xl flex-col items-center gap-3 animate-in zoom-in-95 duration-300"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={galleryImages[activeImage].src}
+              alt={galleryImages[activeImage].alt}
+              width={1600}
+              height={1200}
+              sizes="100vw"
+              priority
+              className="h-auto max-h-[82vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+            />
+            <figcaption className="text-center text-sm text-white/80">
+              {galleryImages[activeImage].label}
+              <span className="ml-2 text-white/50">
+                {activeImage + 1} / {galleryImages.length}
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      )}
 
       {/* Video Lightbox — plays with audio */}
       {activeVideo && (
