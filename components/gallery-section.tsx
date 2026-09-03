@@ -26,7 +26,7 @@ const galleryImages = [
   { src: '/training/posh-awareness-3.jpeg', label: 'POSH Awareness Session', alt: 'Avabodha Bharat POSH awareness session' },
   { src: '/training/childrens-academy-1.jpeg', label: 'POSH Training — Childrens Academy', alt: 'Avabodha Bharat POSH training session for teachers at Childrens Academy' },
   { src: '/training/childrens-academy-2.jpeg', label: 'POSH Training — Childrens Academy', alt: 'Avabodha Bharat POSH training session for teachers at Childrens Academy' },
-  { src: '/gallery/event-01.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
+  { src: '/gallery/event-01.jpeg', label: 'POSH Conclave 2026', alt: 'Avabodha Bharat POSH training workshop and event moment' },
   { src: '/gallery/event-02.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
   { src: '/gallery/event-03.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
   { src: '/gallery/event-04.jpeg', label: 'Workshops & Events', alt: 'Avabodha Bharat POSH training workshop and event moment' },
