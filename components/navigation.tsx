@@ -34,7 +34,7 @@ export function Navigation() {
         }`}
     >
       <div className="max-w-[1920px] mx-auto px-6 md:px-10">
-        <div className="flex items-center justify-between gap-8 h-28">
+        <div className="flex items-center justify-between gap-6 xl:gap-8 h-28">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <img
@@ -69,13 +69,15 @@ export function Navigation() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 whitespace-nowrap bg-accent text-white text-sm xl:text-base font-bold px-4 xl:px-6 py-3 hover:bg-[#0d1b2a] transition-colors duration-200 tracking-wide shadow-sm"
-            >
-              Get Started
-            </Link>
           </div>
+
+          {/* Desktop CTA */}
+          <Link
+            href="/contact"
+            className="hidden lg:inline-flex flex-shrink-0 items-center gap-2 whitespace-nowrap bg-accent text-white text-sm xl:text-base font-bold px-4 xl:px-6 py-3 hover:bg-[#0d1b2a] transition-colors duration-200 tracking-wide shadow-sm"
+          >
+            Get Started
+          </Link>
 
           {/* Mobile Toggle */}
           <button
