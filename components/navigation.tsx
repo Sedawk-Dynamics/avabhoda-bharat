@@ -40,7 +40,7 @@ export function Navigation() {
             <img
               src="/updated_logo_trimmed.png"
               alt="Avabodha Logo"
-              className="h-14 sm:h-16 lg:h-14 xl:h-20 2xl:h-24 w-auto"
+              className="h-16 sm:h-20 lg:h-16 xl:h-24 2xl:h-[6.5rem] w-auto"
             />
           </Link>
 
