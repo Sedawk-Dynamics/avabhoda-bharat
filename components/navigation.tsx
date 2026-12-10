@@ -33,19 +33,19 @@ export function Navigation() {
       className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-sm border-b border-gray-100' : ''
         }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
-        <div className="flex items-center justify-between h-28">
+      <div className="max-w-[1920px] mx-auto px-6 md:px-10">
+        <div className="flex items-center justify-between gap-8 h-28">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <img
-              src="/updated_logo.png"
+              src="/updated_logo_trimmed.png"
               alt="Avabodha Logo"
-              className="h-16 sm:h-20 xl:h-24 w-auto"
+              className="h-14 sm:h-16 lg:h-14 xl:h-20 2xl:h-24 w-auto"
             />
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 2xl:gap-10">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -71,7 +71,7 @@ export function Navigation() {
             </DropdownMenu>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-accent text-white text-base font-bold px-6 py-3 hover:bg-[#0d1b2a] transition-colors duration-200 tracking-wide shadow-sm"
+              className="inline-flex items-center gap-2 whitespace-nowrap bg-accent text-white text-sm xl:text-base font-bold px-4 xl:px-6 py-3 hover:bg-[#0d1b2a] transition-colors duration-200 tracking-wide shadow-sm"
             >
               Get Started
             </Link>
