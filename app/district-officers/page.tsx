@@ -12,7 +12,7 @@ export default function DistrictOfficerPage() {
     <main className="min-h-screen">
       <Navigation />
       {/* Gradient Header */}
-      <div className="bg-gradient-to-b from-[#6B1B47] via-[#5A1B3F] to-[#2D1B4E] text-white pt-32 pb-24">
+      <div className="bg-gradient-to-b from-[#6B1B47] via-[#5A1B3F] to-[#2D1B4E] text-white pt-32 xl:pt-40 2xl:pt-44 pb-24">
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white">
             District Officer Directory under the PoSH Act (India)

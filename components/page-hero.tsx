@@ -29,7 +29,7 @@ export function PageHero({ eyebrow, title, description, bgPosition = 'top-right'
   }
 
   return (
-    <section className="relative bg-[#0d1b2a] overflow-hidden pt-32 pb-20">
+    <section className="relative bg-[#0d1b2a] overflow-hidden pt-32 xl:pt-40 2xl:pt-44 pb-20">
       <div className="absolute inset-0 bg-gradient-to-br from-[#0d1b2a] via-[#0f2540] to-[#0a1628]" />
       <div className={getBgStyle()} />
       <div className="relative max-w-5xl mx-auto px-6 md:px-10 text-white">

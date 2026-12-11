@@ -194,7 +194,7 @@ export function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 pt-28 pb-20 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 pt-28 xl:pt-36 2xl:pt-40 pb-20 w-full">
         <div className="max-w-xl lg:max-w-2xl">
           {/* Eyebrow */}
           <motion.p

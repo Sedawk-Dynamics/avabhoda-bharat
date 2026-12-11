@@ -31,9 +31,9 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <img
-              src="/updated_logo.png"
+              src="/avabodha_logo_trimmed.png"
               alt="Avabodha Logo"
-              className="h-20 sm:h-24 lg:h-28 w-auto mb-6"
+              className="h-24 sm:h-28 lg:h-32 w-auto mb-6"
             />
             <p className="text-white/60 text-sm leading-relaxed mb-8 max-w-xs">
               Building safer workplaces for women through comprehensive POSH and POCSO compliance training.
