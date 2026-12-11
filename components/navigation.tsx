@@ -38,7 +38,7 @@ export function Navigation() {
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <img
-              src="/avabodha_logo_trimmed.png"
+              src="/logo_header.png"
               alt="Avabodha Logo"
               className="h-[4.5rem] sm:h-[5.5rem] lg:h-[4.5rem] xl:h-28 2xl:h-[7.5rem] w-auto"
             />
